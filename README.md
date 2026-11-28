@@ -52,6 +52,7 @@
 | [infra](https://docs.cellestial.ru/infra.html) | Три VPS, Pulumi state/Ansible, auxiliary integrations/backup и границы runtime |
 | [notebooks-components](https://docs.cellestial.ru/notebooks-components.html) | Блокноты: компоненты и путь данных по коду 08.11.2026; прод не проверен |
 | [notebooks-infrastructure](https://docs.cellestial.ru/notebooks-infrastructure.html) | Блокноты: размещение, изоляция и хранение по коду 08.11.2026; прод не проверен |
+| [onlineconf-routing](https://docs.cellestial.ru/onlineconf-routing.html) | Два HTML в образе BFF, проверка доступа и маршрут `/onlineconf/keys` в браузере |
 
 **Сценарии безопасности** (`diagrams/security/`) объясняют фактическую реализацию
 из [раздела CSRF](https://docs.cellestial.ru/documentation/security/csrf), с теми же

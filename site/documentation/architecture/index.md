@@ -127,3 +127,9 @@ GitHub Release связывает ассеты S3/CDN и образ GHCR. Отд
 Браузер получает HTML и API через Caddy/BFF, JS/CSS выпуска — через CDN/S3. Образ GHCR скачивается при выкатке. [Файлы и идентификаторы выпуска](/documentation/frontend/releases/artifacts).
 
 <Diagram name="frontend-release-delivery" />
+
+## Маршрутизация OnlineConf {#onlineconf-routing}
+
+[Сборка админки, проверка доступа и маршрут списка ключей](/documentation/hackathon/onlineconf) по коду выпуска `c118c133`. Проверка авторизованного сценария на проде не проводилась.
+
+<Diagram name="onlineconf-routing" />

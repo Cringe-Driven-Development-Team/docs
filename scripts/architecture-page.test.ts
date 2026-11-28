@@ -4,7 +4,7 @@ import { diagramNames, indexNames } from "./build-index.ts";
 import config from "../site/.vitepress/config.mts";
 
 const PAGE = "site/documentation/architecture/index.md";
-const ORDER = ["server-access", "deployment", "ci", "cd", "frontend", "contract", "infra", "notebooks-components", "notebooks-infrastructure", "frontend-release-lifecycle", "frontend-release-delivery"];
+const ORDER = ["server-access", "deployment", "ci", "cd", "frontend", "contract", "infra", "notebooks-components", "notebooks-infrastructure", "frontend-release-lifecycle", "frontend-release-delivery", "onlineconf-routing"];
 
 test("server access identifies roles without publishing addresses", () => {
   const page = readFileSync(PAGE, "utf8");
