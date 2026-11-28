@@ -99,6 +99,16 @@ export const PAGE_REDIRECTS: readonly { file: string; target: string }[] = [
   { file: "frozen-k3s/cd.html", target: "../cd.html" },
   { file: "frozen-k3s/integrations.html", target: "../infra.html" },
   { file: "frozen-k3s/frontend-monorepo.html", target: "../frontend.html" },
+  { file: "documentation/hackathon/support.html", target: "./" },
+  { file: "documentation/hackathon/architecture.html", target: "./" },
+  { file: "documentation/hackathon/demo.html", target: "./" },
+  { file: "hackathon/journey.html", target: "../documentation/hackathon/" },
+  { file: "hackathon/states.html", target: "../documentation/hackathon/" },
+  { file: "hackathon/services.html", target: "../documentation/hackathon/" },
+  { file: "hackathon/polling.html", target: "../documentation/hackathon/" },
+  { file: "hackathon/upload.html", target: "../documentation/hackathon/" },
+  { file: "hackathon/download.html", target: "../documentation/hackathon/" },
+  { file: "hackathon/handoffs.html", target: "../documentation/hackathon/" },
 ];
 
 // Модули переехали с YYYY-MM на номер (спека 2026-10-09-module-number-urls §3): старый адрес каждой
