@@ -20,6 +20,7 @@ const documentationSidebar = [
       { text: 'Хакатон', link: '/documentation/hackathon/', collapsed: true, items: [
         { text: 'Как устроена поддержка', link: '/documentation/hackathon/architecture' },
         { text: 'Команда и демо', link: '/documentation/hackathon/demo' },
+        { text: 'Маршрутизация OnlineConf', link: '/documentation/hackathon/onlineconf' },
       ] },
       { text: 'Frontend', link: '/documentation/frontend/', collapsed: true, items: [
         { text: 'Архитектура', link: '/documentation/frontend/architecture' },
