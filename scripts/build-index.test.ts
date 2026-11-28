@@ -127,6 +127,16 @@ test("PAGE_REDIRECTS: old BFF pages to the track, removed bff diagrams to the cu
     { file: "frozen-k3s/cd.html", target: "../cd.html" },
     { file: "frozen-k3s/integrations.html", target: "../infra.html" },
     { file: "frozen-k3s/frontend-monorepo.html", target: "../frontend.html" },
+    { file: "documentation/hackathon/support.html", target: "./" },
+    { file: "documentation/hackathon/architecture.html", target: "./" },
+    { file: "documentation/hackathon/demo.html", target: "./" },
+    { file: "hackathon/journey.html", target: "../documentation/hackathon/" },
+    { file: "hackathon/states.html", target: "../documentation/hackathon/" },
+    { file: "hackathon/services.html", target: "../documentation/hackathon/" },
+    { file: "hackathon/polling.html", target: "../documentation/hackathon/" },
+    { file: "hackathon/upload.html", target: "../documentation/hackathon/" },
+    { file: "hackathon/download.html", target: "../documentation/hackathon/" },
+    { file: "hackathon/handoffs.html", target: "../documentation/hackathon/" },
   ]);
   for (const { target } of PAGE_REDIRECTS) expect(target.startsWith("/")).toBe(false);
 });

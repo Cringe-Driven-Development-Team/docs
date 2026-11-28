@@ -45,5 +45,15 @@ test("protectedFiles: diagrams, index and removed-page redirects cannot be overw
     "frozen-k3s/cd.html",
     "frozen-k3s/integrations.html",
     "frozen-k3s/frontend-monorepo.html",
+    "documentation/hackathon/support.html",
+    "documentation/hackathon/architecture.html",
+    "documentation/hackathon/demo.html",
+    "hackathon/journey.html",
+    "hackathon/states.html",
+    "hackathon/services.html",
+    "hackathon/polling.html",
+    "hackathon/upload.html",
+    "hackathon/download.html",
+    "hackathon/handoffs.html",
   ]);
 });
