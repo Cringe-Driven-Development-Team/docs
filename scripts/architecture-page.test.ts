@@ -4,7 +4,7 @@ import { diagramNames, indexNames } from "./build-index.ts";
 import config from "../site/.vitepress/config.mts";
 
 const PAGE = "site/documentation/architecture/index.md";
-const ORDER = ["server-access", "deployment", "ci", "cd", "frontend", "contract", "infra", "notebooks-components", "notebooks-infrastructure", "frontend-release-lifecycle", "frontend-release-delivery"];
+const ORDER = ["server-access", "deployment", "ci", "cd", "frontend", "contract", "infra", "notebooks-components", "notebooks-infrastructure", "frontend-release-lifecycle", "frontend-release-delivery", "onlineconf-routing"];
 
 test("server access identifies roles without publishing addresses", () => {
   const page = readFileSync(PAGE, "utf8");
@@ -26,8 +26,11 @@ test("documentation sidebar is a linked collapsed tree", () => {
     {text: 'Обзор продукта', link: '/documentation/'},
     {text: 'Что работает сейчас', link: '/documentation/current-state'},
     { text: 'Хакатон', link: '/documentation/hackathon/', collapsed: true, items: [
-      { text: 'Как устроена поддержка', link: '/documentation/hackathon/architecture' },
-      { text: 'Команда и демо', link: '/documentation/hackathon/demo' },
+      { text: 'Техподдержка Cellestial', link: '/documentation/hackathon/support', collapsed: true, items: [
+        { text: 'Как устроена поддержка', link: '/documentation/hackathon/architecture' },
+        { text: 'Команда и демо', link: '/documentation/hackathon/demo' },
+      ] },
+      { text: 'Маршрутизация OnlineConf', link: '/documentation/hackathon/onlineconf' },
     ] },
     {text: 'Frontend', link: '/documentation/frontend/', collapsed: true, items: [
       {text: 'Архитектура', link: '/documentation/frontend/architecture'},

@@ -1,0 +1,31 @@
+{
+  "entities": [
+    {"tag":"Group","id":"build","x":0,"y":0,"width":960,"height":160,"isContainer":true,"color":"purple","title":{"text":"1. Сборка выпуска"}},
+    {"tag":"Activity","id":"vite","containerId":"build","x":40,"y":60,"width":180,"height":60,"texts":[{"text":"Vite: две SPA"}]},
+    {"tag":"Activity","id":"dist","containerId":"build","x":300,"y":60,"width":280,"height":60,"texts":[{"text":"apps/client/dist: index.html и onlineconf.html"}]},
+    {"tag":"Activity","id":"image","containerId":"build","x":700,"y":60,"width":220,"height":60,"texts":[{"text":"Один образ BFF с обоими HTML"}]},
+    {"tag":"Group","id":"gateway","x":260,"y":220,"width":760,"height":480,"isContainer":true,"color":"blue","title":{"text":"2. Запрос страницы на cellestial.ru"}},
+    {"tag":"Activity","id":"client","x":0,"y":320,"width":200,"height":80,"texts":[{"text":"Браузер: переход или обновление /onlineconf/keys"}]},
+    {"tag":"Activity","id":"caddy","containerId":"gateway","x":300,"y":320,"width":120,"height":80,"texts":[{"text":"Caddy"}]},
+    {"tag":"Activity","id":"bff","containerId":"gateway","x":520,"y":320,"width":180,"height":80,"texts":[{"text":"BFF: какой путь запрошен?"}]},
+    {"tag":"Activity","id":"product","containerId":"gateway","x":820,"y":320,"width":160,"height":80,"texts":[{"text":"Продуктовая SPA: index.html"}]},
+    {"tag":"Activity","id":"access","containerId":"gateway","x":520,"y":500,"width":180,"height":60,"texts":[{"text":"Есть право администратора?"}]},
+    {"tag":"Activity","id":"denied","containerId":"gateway","x":820,"y":500,"width":160,"height":60,"texts":[{"text":"HTML админки не выдаётся"}]},
+    {"tag":"Activity","id":"admin-html","containerId":"gateway","x":520,"y":620,"width":180,"height":60,"texts":[{"text":"onlineconf.html"}]},
+    {"tag":"Activity","id":"router","x":500,"y":780,"width":220,"height":80,"texts":[{"text":"3. Роутер в браузере: basepath /onlineconf"}]},
+    {"tag":"Activity","id":"keys","x":820,"y":780,"width":160,"height":80,"texts":[{"text":"/keys: список ключей"}]},
+    {"tag":"Legend","id":"legend","x":1060,"y":0,"width":340,"entries":[{"text":"Наша инфраструктура","color":"#2866c4"},{"text":"GitHub","color":"#c43dcf"},{"text":"Пользовательский трафик","color":"#c38424"},{"text":"Прочие связи","color":"#1c1c1c"}]}
+  ],
+  "connections": [
+    {"tag":"Relationship","from":"vite","to":"dist"},
+    {"tag":"Relationship","from":"dist","to":"image","label":"Dockerfile"},
+    {"tag":"Relationship","from":"client","to":"caddy","color":"orange","lineStyle":"solid"},
+    {"tag":"Relationship","from":"caddy","to":"bff"},
+    {"tag":"Relationship","from":"bff","to":"product","label":"страница продукта"},
+    {"tag":"Relationship","from":"bff","to":"access","label":"/onlineconf и вложенные пути"},
+    {"tag":"Relationship","from":"access","to":"denied","label":"нет"},
+    {"tag":"Relationship","from":"access","to":"admin-html","label":"да"},
+    {"tag":"Relationship","from":"admin-html","to":"router"},
+    {"tag":"Relationship","from":"router","to":"keys"}
+  ]
+}
