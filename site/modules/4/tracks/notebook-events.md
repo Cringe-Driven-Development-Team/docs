@@ -4,6 +4,7 @@ area: fullstack
 do:
   iRedTea: front
   MrDuckVC: back
+mentors: [YarikMix]
 subtasks:
   - title: Публикация событий Workspace по SSE
     issues: [backend#196]
