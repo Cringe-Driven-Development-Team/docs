@@ -1,0 +1,24 @@
+---
+title: Мониторинг ошибок фронтенда
+area: front
+do:
+  iRedTea: front
+subtasks:
+  - title: Сбор ошибок в браузере
+    issues: [frontend-packages#75, frontend-packages#74, frontend#289]
+  - title: Приём и расшифровка стека
+    issues: [infra#183, frontend#289]
+  - title: Дашборд и правило
+    issues: [infra#239]
+  - title: Доставка в Telegram
+    issues: [".github#92", infra#239]
+---
+
+Денис ведёт трек, Ерофей участвует в доработке React. Цель — к концу Sprint 13, **13 декабря**, пройти путь от ошибки в браузере до сообщения в Telegram. Sprint 14 (14–20 декабря) остаётся на исправления перед РК. [Эпик фронтового мониторинга](https://github.com/Cringe-Driven-Development-Team/frontend/issues/342).
+
+## Как проверим результат
+
+1. **Сбор ошибок в браузере.** Вызовем исключение в минифицированной сборке и проверим, что клиент передал стек и SHA релиза. [SDK Faro](https://github.com/Cringe-Driven-Development-Team/frontend-packages/issues/75) · [Ошибки эффектов React](https://github.com/Cringe-Driven-Development-Team/frontend-packages/issues/74) · [Подключение клиента](https://github.com/Cringe-Driven-Development-Team/frontend/issues/289).
+2. **Приём и расшифровка стека.** Alloy восстановит исходную строку по sourcemap нужного релиза и передаст событие в Loki. В Grafana Explore сверим имя файла и номер строки с местом исключения. [Alloy и Loki](https://github.com/Cringe-Driven-Development-Team/infra/issues/183).
+3. **Дашборд и правило.** Найдём ошибку на дашборде по SHA и перейдём к её стеку. Одного исключения в production достаточно для срабатывания правила. [Дашборд и алерт](https://github.com/Cringe-Driven-Development-Team/infra/issues/239).
+4. **Доставка в Telegram.** Проверим, что через шлюз на VPS3 в тему «Мониторинг» пришло сообщение со ссылкой на дашборд. После пяти минут без новых ошибок туда же должно прийти уведомление о восстановлении. [Обработчик вебхука](https://github.com/Cringe-Driven-Development-Team/.github/issues/92).

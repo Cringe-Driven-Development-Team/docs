@@ -176,3 +176,32 @@ test("tRPC: official client stays in module 2, HTTP migration replaces own libra
   const load = Object.fromEntries(personLoad(third, people).map((l) => [l.login, [l.doing, l.mentoring]]));
   expect(load).toEqual({ YarikMix: [1, 1], blackHATred: [0, 0], ManInTheCoat: [2, 0], iRedTea: [1, 0], GrayMouse9: [0, 0], MrDuckVC: [0, 0] });
 });
+
+test("module 4 tracks frontend errors from collection to Telegram in Sprint 13", () => {
+  const fourth = modules.find(m => m.id === "4")!;
+  expect(fourth?.title).toBe("Модуль №4");
+  expect(fourth.sprints).toEqual(["Sprint 13", "Sprint 14"]);
+  expect(fourth.tracks.map(t => t.id)).toEqual(["frontend-monitoring"]);
+  const track = fourth.tracks[0]!;
+  expect(track.title).toBe("Мониторинг ошибок фронтенда");
+  expect(track.area).toBe("front");
+  expect(track.do).toEqual([{ login: "iRedTea", side: "front" }]);
+  expect(track.subtasks.map(s => [s.title, s.issues])).toEqual([
+    ["Сбор ошибок в браузере", ["frontend-packages#75", "frontend-packages#74", "frontend#289"]],
+    ["Приём и расшифровка стека", ["infra#183", "frontend#289"]],
+    ["Дашборд и правило", ["infra#239"]],
+    ["Доставка в Telegram", [".github#92", "infra#239"]],
+  ]);
+  for (const load of personLoad(fourth, people)) {
+    expect([load.doing, load.mentoring]).toEqual([load.login === "iRedTea" ? 1 : 0, 0]);
+  }
+  const page = readFileSync("site/modules/4/tracks/frontend-monitoring.md", "utf8");
+  expect(page).toContain("frontend/issues/342");
+  const issues = new Set(track.subtasks.flatMap(s => s.issues));
+  for (const ref of issues) {
+    const [repo, number] = ref.split("#");
+    expect(page).toContain(`https://github.com/Cringe-Driven-Development-Team/${repo}/issues/${number}`);
+  }
+  expect(page).toContain("Sprint 13");
+  expect(page).toContain("13 декабря");
+});
