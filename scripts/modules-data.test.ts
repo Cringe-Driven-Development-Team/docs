@@ -181,7 +181,7 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
   const fourth = modules.find(m => m.id === "4")!;
   expect(fourth?.title).toBe("Модуль №4");
   expect(fourth.sprints).toEqual(["Sprint 13", "Sprint 14"]);
-  expect(fourth.tracks.map(t => t.id)).toEqual(["frontend-monitoring", "notebook-events"]);
+  expect(fourth.tracks.map(t => t.id)).toEqual(["figma", "frontend-monitoring", "notebook-events"]);
   const track = fourth.tracks.find(t => t.id === "frontend-monitoring")!;
   expect(track.title).toBe("Мониторинг ошибок фронтенда");
   expect(track.area).toBe("front");
@@ -221,7 +221,7 @@ test("module 4 notebook events connect all three platforms to their issues", () 
   expect(load).toEqual({
     YarikMix: [0, 0],
     blackHATred: [0, 0],
-    ManInTheCoat: [0, 0],
+    ManInTheCoat: [1, 0],
     iRedTea: [2, 0],
     GrayMouse9: [0, 0],
     MrDuckVC: [1, 0],
@@ -240,4 +240,19 @@ test("module 4 notebook events connect all three platforms to their issues", () 
       `](https://github.com/Cringe-Driven-Development-Team/${repo}/issues/${issue})`,
     );
   }
+});
+
+test("module 4 design subtasks share figma#24", () => {
+  const track = modules.find(m => m.id === "4")?.tracks.find(t => t.id === "figma");
+  expect(track?.title).toBe("Макеты");
+  expect(track?.area).toBe("front");
+  expect(track?.do).toEqual([{ login: "ManInTheCoat", side: "front" }]);
+  expect(track?.subtasks.map(s => [s.title, s.issues])).toEqual([
+    ["Статистика по квоте исполнения и использованию ресурсов", ["figma#24"]],
+    ["Покупка подписок с квотой", ["figma#24"]],
+    ["Экспорт блокнота .ipynb после исполнения", ["figma#24"]],
+    ["Исправление лимита импорта блокнота на 128 МБ", ["figma#24"]],
+    ["Саджесты и автодополнение в редакторе кода блокнота", ["figma#24"]],
+    ["Подсветка одинаковых идентификаторов в Python-ячейке", ["figma#24"]],
+  ]);
 });
