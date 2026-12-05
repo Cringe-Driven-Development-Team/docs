@@ -70,11 +70,12 @@ test("documentation sidebar is a linked collapsed tree", () => {
   expect(config.themeConfig!.nav).toContainEqual({text: 'Документация', link: '/documentation/', activeMatch: '^/documentation/'});
 });
 
-test('module sidebar collapses module 2 and expands module 3 by default', () => {
+test('module sidebar collapses modules 2 and 3 and expands module 4 by default', () => {
   const sidebar = config.themeConfig!.sidebar as Record<string, import('vitepress').DefaultTheme.SidebarItem[]>;
   const groups = sidebar['/modules/']!;
   expect(groups.find(group => group.items?.some(item => item.link === '/modules/2/'))?.collapsed).toBe(true);
-  expect(groups.find(group => group.items?.some(item => item.link === '/modules/3/'))?.collapsed).toBe(false);
+  expect(groups.find(group => group.items?.some(item => item.link === '/modules/3/'))?.collapsed).toBe(true);
+  expect(groups.find(group => group.items?.some(item => item.link === '/modules/4/'))?.collapsed).toBe(false);
 });
 
 test('production evidence distinguishes configuration from scenarios', () => {

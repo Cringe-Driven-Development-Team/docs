@@ -1855,31 +1855,43 @@ async function checkHierarchy(browser: Browser, url: (path: string) => string): 
     const mobile = width === 390;
     await page.setViewport({ width, height: mobile ? 844 : 1000 });
     const moduleCaret = (id: number) => `.VPSidebarItem.level-0:has(a[href="${SITE_BASE}modules/${id}/"]) > .item > button.caret`;
-    await page.goto(url('modules/3/'), { waitUntil: 'networkidle0' });
-    await expanded(false, moduleCaret(2)); await expanded(true, moduleCaret(3));
-    assert.deepEqual(await page.$$eval(`.VPSidebar a[href^="${SITE_BASE}modules/3/"]`, els => els.map(el => el.getAttribute('href'))),
-      ['modules/3/', 'modules/3/tracks/cjm', 'modules/3/tracks/http-libraries'].map(path => `${SITE_BASE}${path}`));
+    const checkModuleDefaults = async () => {
+      if (mobile) await openMenu();
+      await expanded(false, moduleCaret(2));
+      await expanded(false, moduleCaret(3));
+      await expanded(true, moduleCaret(4));
+    };
+    await page.goto(url('modules/'), { waitUntil: 'networkidle0' });
+    await checkModuleDefaults();
     await page.reload({ waitUntil: 'networkidle0' });
-    await expanded(false, moduleCaret(2)); await expanded(true, moduleCaret(3));
-    if (mobile) await openMenu();
+    await checkModuleDefaults();
     for (const id of [2, 3]) {
-      const initiallyOpen = id === 3;
       await page.locator(moduleCaret(id)).click();
-      await expanded(!initiallyOpen, moduleCaret(id));
-      await expanded(!initiallyOpen, moduleCaret(id === 2 ? 3 : 2));
+      await expanded(true, moduleCaret(id));
+      await expanded(false, moduleCaret(id === 2 ? 3 : 2));
       await page.locator(moduleCaret(id)).click();
-      await expanded(initiallyOpen, moduleCaret(id));
+      await expanded(false, moduleCaret(id));
     }
     await page.screenshot({ path: join(artifacts, `${label}-module-menu-${width}.png`) });
+    for (const route of ['modules/3/', 'modules/3/tracks/cjm']) {
+      await page.goto(url(route), { waitUntil: 'networkidle0' });
+      if (mobile) await openMenu();
+      await expanded(true, moduleCaret(3));
+      await page.waitForSelector(sidebarLink(route), { visible: true });
+      assert.equal(await page.$eval(sidebarLink(route), el => el.getAttribute('aria-current')), 'page');
+    }
+    assert.deepEqual(await page.$$eval(`.VPSidebar a[href^="${SITE_BASE}modules/3/"]`, els => els.map(el => el.getAttribute('href'))),
+      ['modules/3/', 'modules/3/tracks/cjm', 'modules/3/tracks/http-libraries'].map(path => `${SITE_BASE}${path}`));
     for (const route of ['modules/2/tracks/bff', 'modules/2/tracks/bff/client']) {
       await page.goto(url(route), { waitUntil: 'networkidle0' });
       if (mobile) await openMenu();
-      await expanded(true, moduleCaret(2)); await expanded(true, moduleCaret(3));
+      await expanded(true, moduleCaret(2)); await expanded(false, moduleCaret(3));
       await page.waitForSelector(sidebarLink(route), { visible: true });
       assert.equal(await page.$eval(sidebarLink(route), el => el.getAttribute('aria-current')), 'page');
       await page.locator(moduleCaret(2)).click(); await expanded(false, moduleCaret(2));
       await page.locator(moduleCaret(2)).click(); await expanded(true, moduleCaret(2));
     }
+    await page.locator(moduleCaret(3)).click();
     await page.locator(sidebarLink('modules/3/')).click();
     await page.waitForFunction(path => location.pathname === path, {}, `${SITE_BASE}modules/3/`);
     if (mobile) await openMenu();
