@@ -184,6 +184,7 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
   expect(fourth.tracks.map(t => t.id)).toEqual(["figma", "frontend-monitoring", "notebook-events"]);
   const track = fourth.tracks.find(t => t.id === "frontend-monitoring")!;
   expect(track.title).toBe("Мониторинг ошибок фронтенда");
+  expect(track.mentors).toContain("YarikMix");
   expect(track.area).toBe("front");
   expect(track.do).toEqual([{ login: "iRedTea", side: "front" }]);
   expect(track.subtasks.map(s => [s.title, s.issues])).toEqual([
@@ -207,6 +208,7 @@ test("module 4 notebook events connect all three platforms to their issues", () 
   const fourth = modules.find(m => m.id === "4")!;
   const track = fourth.tracks.find(t => t.id === "notebook-events");
   expect(track?.title).toBe("События блокнота через WebSocket и SSE");
+  expect(track?.mentors).toContain("YarikMix");
   expect(track?.area).toBe("fullstack");
   expect(track?.do).toEqual([
     { login: "iRedTea", side: "front" },
@@ -219,7 +221,7 @@ test("module 4 notebook events connect all three platforms to their issues", () 
   ]);
   const load = Object.fromEntries(personLoad(fourth, people).map(l => [l.login, [l.doing, l.mentoring]]));
   expect(load).toEqual({
-    YarikMix: [0, 0],
+    YarikMix: [0, 3],
     blackHATred: [0, 0],
     ManInTheCoat: [1, 0],
     iRedTea: [2, 0],
@@ -244,6 +246,7 @@ test("module 4 notebook events connect all three platforms to their issues", () 
 
 test("module 4 design subtasks share figma#24", () => {
   const track = modules.find(m => m.id === "4")?.tracks.find(t => t.id === "figma");
+  expect(track?.mentors).toContain("YarikMix");
   expect(track?.title).toBe("Макеты");
   expect(track?.area).toBe("front");
   expect(track?.do).toEqual([{ login: "ManInTheCoat", side: "front" }]);

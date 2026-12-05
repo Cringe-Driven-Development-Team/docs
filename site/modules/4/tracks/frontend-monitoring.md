@@ -3,6 +3,7 @@ title: Мониторинг ошибок фронтенда
 area: front
 do:
   iRedTea: front
+mentors: [YarikMix]
 subtasks:
   - title: Сбор ошибок в браузере
     issues: [frontend-packages#75, frontend-packages#74, frontend#289]

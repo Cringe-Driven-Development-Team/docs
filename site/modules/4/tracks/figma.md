@@ -3,6 +3,7 @@ title: Макеты
 area: front
 do:
   ManInTheCoat: front
+mentors: [YarikMix]
 subtasks:
   - title: Статистика по квоте исполнения и использованию ресурсов
     issues: [figma#24]
