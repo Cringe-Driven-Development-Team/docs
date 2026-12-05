@@ -181,8 +181,8 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
   const fourth = modules.find(m => m.id === "4")!;
   expect(fourth?.title).toBe("Модуль №4");
   expect(fourth.sprints).toEqual(["Sprint 13", "Sprint 14"]);
-  expect(fourth.tracks.map(t => t.id)).toEqual(["frontend-monitoring"]);
-  const track = fourth.tracks[0]!;
+  expect(fourth.tracks.map(t => t.id).sort()).toEqual(["figma", "frontend-monitoring"]);
+  const track = fourth.tracks.find(t => t.id === "frontend-monitoring")!;
   expect(track.title).toBe("Мониторинг ошибок фронтенда");
   expect(track.area).toBe("front");
   expect(track.do).toEqual([{ login: "iRedTea", side: "front" }]);
@@ -193,7 +193,7 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
     ["Доставка в Telegram", [".github#92", "infra#239"]],
   ]);
   for (const load of personLoad(fourth, people)) {
-    expect([load.doing, load.mentoring]).toEqual([load.login === "iRedTea" ? 1 : 0, 0]);
+    expect([load.doing, load.mentoring]).toEqual([["iRedTea", "ManInTheCoat"].includes(load.login) ? 1 : 0, 0]);
   }
   const page = readFileSync("site/modules/4/tracks/frontend-monitoring.md", "utf8");
   expect(page).toContain("frontend/issues/342");
@@ -204,4 +204,19 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
   }
   expect(page).toContain("Sprint 13");
   expect(page).toContain("13 декабря");
+});
+
+test("module 4 design subtasks share figma#24", () => {
+  const track = modules.find(m => m.id === "4")?.tracks.find(t => t.id === "figma");
+  expect(track?.title).toBe("Макеты");
+  expect(track?.area).toBe("front");
+  expect(track?.do).toEqual([{ login: "ManInTheCoat", side: "front" }]);
+  expect(track?.subtasks.map(s => [s.title, s.issues])).toEqual([
+    ["Статистика по квоте исполнения и использованию ресурсов", ["figma#24"]],
+    ["Покупка подписок с квотой", ["figma#24"]],
+    ["Экспорт блокнота .ipynb после исполнения", ["figma#24"]],
+    ["Исправление лимита импорта блокнота на 128 МБ", ["figma#24"]],
+    ["Саджесты и автодополнение в редакторе кода блокнота", ["figma#24"]],
+    ["Подсветка одинаковых идентификаторов в Python-ячейке", ["figma#24"]],
+  ]);
 });
