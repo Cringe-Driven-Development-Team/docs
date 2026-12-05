@@ -181,8 +181,8 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
   const fourth = modules.find(m => m.id === "4")!;
   expect(fourth?.title).toBe("Модуль №4");
   expect(fourth.sprints).toEqual(["Sprint 13", "Sprint 14"]);
-  expect(fourth.tracks.map(t => t.id)).toEqual(["frontend-monitoring"]);
-  const track = fourth.tracks[0]!;
+  expect(fourth.tracks.map(t => t.id)).toEqual(["frontend-monitoring", "notebook-events"]);
+  const track = fourth.tracks.find(t => t.id === "frontend-monitoring")!;
   expect(track.title).toBe("Мониторинг ошибок фронтенда");
   expect(track.area).toBe("front");
   expect(track.do).toEqual([{ login: "iRedTea", side: "front" }]);
@@ -192,9 +192,6 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
     ["Дашборд и правило", ["infra#239"]],
     ["Доставка в Telegram", [".github#92", "infra#239"]],
   ]);
-  for (const load of personLoad(fourth, people)) {
-    expect([load.doing, load.mentoring]).toEqual([load.login === "iRedTea" ? 1 : 0, 0]);
-  }
   const page = readFileSync("site/modules/4/tracks/frontend-monitoring.md", "utf8");
   expect(page).toContain("frontend/issues/342");
   const issues = new Set(track.subtasks.flatMap(s => s.issues));
@@ -204,4 +201,43 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
   }
   expect(page).toContain("Sprint 13");
   expect(page).toContain("13 декабря");
+});
+
+test("module 4 notebook events connect all three platforms to their issues", () => {
+  const fourth = modules.find(m => m.id === "4")!;
+  const track = fourth.tracks.find(t => t.id === "notebook-events");
+  expect(track?.title).toBe("События блокнота через WebSocket и SSE");
+  expect(track?.area).toBe("fullstack");
+  expect(track?.do).toEqual([
+    { login: "iRedTea", side: "front" },
+    { login: "MrDuckVC", side: "back" },
+  ]);
+  expect(track?.subtasks.map(s => [s.title, s.issues])).toEqual([
+    ["Публикация событий Workspace по SSE", ["backend#196"]],
+    ["Доставка событий из BFF во вкладку по WebSocket", ["frontend#344"]],
+    ["Обновление открытой страницы блокнота по событиям", ["frontend#343"]],
+  ]);
+  const load = Object.fromEntries(personLoad(fourth, people).map(l => [l.login, [l.doing, l.mentoring]]));
+  expect(load).toEqual({
+    YarikMix: [0, 0],
+    blackHATred: [0, 0],
+    ManInTheCoat: [0, 0],
+    iRedTea: [2, 0],
+    GrayMouse9: [0, 0],
+    MrDuckVC: [1, 0],
+  });
+
+  expect(track?.pages.map(p => p.id)).toEqual(["frontend", "bff", "workspace"]);
+  const path = "site/modules/4/tracks/notebook-events";
+  const overview = readFileSync(`${path}.md`, "utf8");
+  for (const [page, repo, issue] of [
+    ["frontend", "frontend", 343],
+    ["bff", "frontend", 344],
+    ["workspace", "backend", 196],
+  ]) {
+    expect(overview).toContain(`](./notebook-events/${page})`);
+    expect(readFileSync(`${path}/${page}.md`, "utf8")).toContain(
+      `](https://github.com/Cringe-Driven-Development-Team/${repo}/issues/${issue})`,
+    );
+  }
 });
