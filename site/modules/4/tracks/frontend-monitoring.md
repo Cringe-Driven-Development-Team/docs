@@ -17,6 +17,14 @@ subtasks:
 
 Денис ведёт трек, Ерофей участвует в доработке React. Цель — к концу Sprint 13, **13 декабря**, пройти путь от ошибки в браузере до сообщения в Telegram. Sprint 14 (14–20 декабря) остаётся на исправления перед РК. [Эпик фронтового мониторинга](https://github.com/Cringe-Driven-Development-Team/frontend/issues/342).
 
+## От ошибки в браузере до Telegram
+
+Faro отправит стек и SHA релиза через Caddy в Alloy. По SHA и имени JS-файла Alloy найдёт на CDN нужную карту исходного кода и запишет расшифрованный стек в Loki.
+
+<Diagram name="modules/4/frontend-monitoring" />
+
+Дашборд и правило Grafana будут читать ошибки из Loki. Встроенный Alertmanager передаст уведомления о срабатывании и восстановлении в `webhook-alerts` на VPS3. Шлюз отправит их в Telegram через прокси.
+
 ## Как проверим результат
 
 1. **Сбор ошибок в браузере.** Вызовем исключение в минифицированной сборке и проверим, что клиент передал стек и SHA релиза. [SDK Faro](https://github.com/Cringe-Driven-Development-Team/frontend-packages/issues/75) · [Ошибки эффектов React](https://github.com/Cringe-Driven-Development-Team/frontend-packages/issues/74) · [Подключение клиента](https://github.com/Cringe-Driven-Development-Team/frontend/issues/289).

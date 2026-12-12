@@ -194,6 +194,7 @@ test("module 4 tracks frontend errors from collection to Telegram in Sprint 13",
     ["Доставка в Telegram", [".github#92", "infra#239"]],
   ]);
   const page = readFileSync("site/modules/4/tracks/frontend-monitoring.md", "utf8");
+  expect(page).toContain('<Diagram name="modules/4/frontend-monitoring" />');
   expect(page).toContain("frontend/issues/342");
   const issues = new Set(track.subtasks.flatMap(s => s.issues));
   for (const ref of issues) {
