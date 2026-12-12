@@ -70,9 +70,9 @@
 | [csrf-login](https://docs.cellestial.ru/security/csrf-login.html) | Login CSRF: привязка к аккаунту атакующего и фактические отказы входа |
 | [csrf-xss](https://docs.cellestial.ru/security/csrf-xss.html) | XSS внутри origin: запрос с HttpOnly-cookie проходит CSRF, авторизация сохраняется |
 
-Модуль №2 (`diagrams/modules/2/`) — план, а не прод: в «Архитектуру» не попадает, папка в `HIDDEN_FOLDERS`
-(`site/.vitepress/diagram-names.ts`), схема встраивается на страницу модуля через
-`<Diagram name="modules/2/<имя>" />`:
+Схемы планов модулей №2 и №4 лежат в `diagrams/modules/<N>/`. Их папки входят в `HIDDEN_FOLDERS`
+(`site/.vitepress/diagram-names.ts`), поэтому схемы видны только на страницах, где их встроили
+через `<Diagram name="modules/<N>/<имя>" />`, и по прямым ссылкам.
 
 | Схема | Что показывает |
 | --- | --- |
@@ -88,6 +88,7 @@
 | [front-libs-npm-token](https://docs.cellestial.ru/modules/2/front-libs-npm-token.html) | Публикация с npm-токеном: владелец, GitHub Secrets, env job и npm registry |
 | [front-libs-trusted-publishing](https://docs.cellestial.ru/modules/2/front-libs-trusted-publishing.html) | Trusted Publishing: GitHub OIDC identity, проверка repo/workflow и краткоживущие npm-права |
 | [front-libs-release](https://docs.cellestial.ru/modules/2/front-libs-release.html) | Каскадный релиз React → Zustand: CI, независимые версии, GitHub Releases и публикация в npm |
+| [frontend-monitoring](https://docs.cellestial.ru/modules/4/frontend-monitoring.html) | Путь ошибки от Faro до Telegram через Alloy, Loki, Grafana и шлюз на VPS3 |
 
 Шесть корневых схем показаны на странице «Архитектура» (`/documentation/architecture/`) живыми карточками:
 масштаб кнопками и Ctrl/⌘ + колесо, щипок, перетаскивание, полный экран (компонент
