@@ -23,7 +23,9 @@ Faro отправит стек и SHA релиза через Caddy в Alloy. П
 
 <Diagram name="modules/4/frontend-monitoring" />
 
-Дашборд и правило Grafana будут читать ошибки из Loki. Встроенный Alertmanager передаст уведомления о срабатывании и восстановлении в `webhook-alerts` на VPS3. Шлюз отправит их в Telegram через прокси.
+Чтобы посмотреть ошибки, откроем [grafana.cellestial.ru](https://grafana.cellestial.ru) в браузере. [Caddy на VPS4](https://github.com/Cringe-Driven-Development-Team/infra/blob/1d9961c4cf4f0d3fc289f54d0169fcc89dc2dc47/ansible/roles/monitoring_caddy/templates/Caddyfile.j2#L9-L12) передаст запрос в Grafana. Дашборд и правило Grafana будут читать ошибки из Loki.
+
+Встроенный Alertmanager передаст уведомления о срабатывании и восстановлении в `webhook-alerts` на VPS3. Шлюз отправит их в Telegram через прокси.
 
 ## Как проверим результат
 
